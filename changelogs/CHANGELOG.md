@@ -4,6 +4,10 @@
 
 ## [unreleased]
 
+### 🚀 Added
+
+- Reconcile Nutri-Matic with company standards
+
 ### ⚙️  Miscellaneous
 
 - *(version)* Update version to 0.1.16!

@@ -24,7 +24,7 @@ and before any commands that rely on the final generated filenames.
 | [`rename_j2_templates`](#nutrimatic.hooks.post_gen_logic.jinja.rename_j2_templates)([root, ignore_filename, ...])   | Remove one `.j2` suffix from eligible generated file and directory names.   |
 |---------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 
-### nutrimatic.hooks.post_gen_logic.jinja.rename_j2_templates(root=None, , ignore_filename='.j2-rename-ignore', remove_ignore_file=True)
+### nutrimatic.hooks.post_gen_logic.jinja.rename_j2_templates(root=None, , ignore_filename=DEFAULT_IGNORE_FILE, remove_ignore_file=True)
 
 Remove one `.j2` suffix from eligible generated file and directory names.
 

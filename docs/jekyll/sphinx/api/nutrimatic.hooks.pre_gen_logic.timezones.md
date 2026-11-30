@@ -16,7 +16,7 @@ nutri-matic Package
 | [`update_timezone_choices`](#nutrimatic.hooks.pre_gen_logic.timezones.update_timezone_choices)([config_path])   | Update the timezone choices in the supplied Cookiecutter configuration.   |
 |-----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 
-### nutrimatic.hooks.pre_gen_logic.timezones.update_timezone_choices(config_path=PosixPath('cookiecutter.json'))
+### nutrimatic.hooks.pre_gen_logic.timezones.update_timezone_choices(config_path=Path('cookiecutter.json'))
 
 Update the timezone choices in the supplied Cookiecutter configuration.
 

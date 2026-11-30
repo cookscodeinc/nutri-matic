@@ -23,7 +23,7 @@ Provides commands to:
 | [`main`](#nutrimatic.cli.main.main)(ctx[, verbose, version])   | Main CLI entrypoint for nutri-matic Cookiecutter utilities: Initialize configuration and logging for all subcommands.   |
 |----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 
-### nutrimatic.cli.main.main(ctx, verbose=<typer.models.OptionInfo object>, version=<typer.models.OptionInfo object>)
+### nutrimatic.cli.main.main(ctx, verbose=typer.Option(False, '--verbose', '-v', help='Enable verbose logging.'), version=typer.Option(None, '--version', '-V', callback=version_mode, help='Show the Nutri-Matic version.'))
 
 Main CLI entrypoint for nutri-matic Cookiecutter utilities:
 Initialize configuration and logging for all subcommands.

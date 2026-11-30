@@ -67,6 +67,8 @@ smartquotes = False
 numpydoc_class_members_toctree = False
 autosummary_generate = True
 autodoc_member_order = "bysource"
+# Keep source expressions for defaults rather than checkout-specific values.
+autodoc_preserve_defaults = True
 autosummary_generate_dir = "_autosummary_generated"
 
 # Source file suffixes: support both .rst and .md

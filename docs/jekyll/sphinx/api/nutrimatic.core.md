@@ -41,7 +41,7 @@ Run a make target inside post-gen, exiting on failure.
 * **Return type:**
   `None`
 
-### nutrimatic.core.make_dirs(dirs, project_dir=PosixPath('/home/jcook/Documents/git_repo/cookscodeinc/nutri-matic/docs/sphinx'))
+### nutrimatic.core.make_dirs(dirs, project_dir=Path.cwd())
 
 Generate project directories
 

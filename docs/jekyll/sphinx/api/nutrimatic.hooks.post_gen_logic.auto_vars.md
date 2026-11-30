@@ -22,7 +22,7 @@ Reads a file, replaces the placeholder, and writes it back.
 * **Return type:**
   `None`
 
-### nutrimatic.hooks.post_gen_logic.auto_vars.replace_placeholders_in_dir(replacements, path=PosixPath('/home/jcook/Documents/git_repo/cookscodeinc/nutri-matic/docs/sphinx'))
+### nutrimatic.hooks.post_gen_logic.auto_vars.replace_placeholders_in_dir(replacements, path=Path.cwd())
 
 Walk through every file in the newly generated project directory
 and replace placeholders in all files.

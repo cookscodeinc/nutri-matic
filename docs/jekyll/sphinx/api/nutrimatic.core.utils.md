@@ -16,7 +16,7 @@ nutri-matic Package
 | [`make_dirs`](#nutrimatic.core.utils.make_dirs)(dirs[, project_dir])   | Generate project directories   |
 |------------------------------------------------------------------------|--------------------------------|
 
-### nutrimatic.core.utils.make_dirs(dirs, project_dir=PosixPath('/home/jcook/Documents/git_repo/cookscodeinc/nutri-matic/docs/sphinx'))
+### nutrimatic.core.utils.make_dirs(dirs, project_dir=Path.cwd())
 
 Generate project directories
 
