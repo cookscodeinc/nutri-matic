@@ -12,8 +12,8 @@ __Version:__ 0.1.16\
 
 Cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 
-Nutri-Matic is licensed under [GPL-3.0-or-later](https://github.com/cookscodeinc/nutri-matic/blob/master/LICENSE.md).
-The [historical license notice](https://github.com/cookscodeinc/nutri-matic/blob/master/NOTICE.md) preserves
+Nutri-Matic is licensed under [GPL-3.0-or-later](https://github.com/cookscodeinc/nutri-matic/blob/main/LICENSE.md).
+The [historical license notice](https://github.com/cookscodeinc/nutri-matic/blob/main/NOTICE.md) preserves
 prior MIT license grants. Generated projects retain their selected licenses.
 
 ***

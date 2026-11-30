@@ -10,4 +10,4 @@ on your pull request once the agreement and workflow have been activated.
 
 Run `make install`, `make format-check`, `make lint-check`, `make typecheck`,
 `make test`, and `make dependency-check` before submitting changes.
-The production branch is `master`. Publication is a separate release activity.
+The production branch is `main`. Publication is a separate release activity.

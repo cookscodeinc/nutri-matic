@@ -20,5 +20,5 @@ The image conversion utility requires native Cairo libraries (for example,
 `libcairo2` on Debian and Ubuntu). Sphinx mocks CairoSVG for API documentation
 only; this does not validate native image conversion.
 
-See the [contribution agreement]({{ site.repo_url }}/blob/master/cla/v2/agreement.md)
-and [privacy policy]({{ site.repo_url }}/blob/master/cla/v2/privacy.md).
+See the [contribution agreement]({{ site.repo_url }}/blob/main/cla/v2/agreement.md)
+and [privacy policy]({{ site.repo_url }}/blob/main/cla/v2/privacy.md).

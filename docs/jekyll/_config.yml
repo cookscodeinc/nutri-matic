@@ -78,7 +78,7 @@ back_to_top_text: "Back to top"
 
 footer_content: >-
   Copyright &copy; 2025 Jared W. Cook. Distributed by an
-  <a href="https://github.com/cookscodeinc/nutri-matic/blob/master/LICENSE.md">
+  <a href="https://github.com/cookscodeinc/nutri-matic/blob/main/LICENSE.md">
       GNU General Public License v3.0 or later.
   </a>
   <a href=""></a>
@@ -96,7 +96,7 @@ gh_edit_link_text: "Edit this page on GitHub"
 # the github URL for your repo
 gh_edit_repository: "https://github.com/cookscodeinc/nutri-matic"
 # the branch that your docs is served from
-gh_edit_branch: "master"
+gh_edit_branch: "main"
 # the source that your files originate from
 gh_edit_source: docs/jekyll
 # "tree" or "edit" if you want the user to jump into the editor immediately
