@@ -1,327 +1,352 @@
 <!--
   Auto-generated file. Do not edit directly.
-  Edit /home/jcook/Documents/git_repo/nutri-matic/docs/jekyll/README.md instead.
+  Edit docs/jekyll/README.md instead.
   Run ```make readme``` to regenerate this file
 -->
-<h1 id="nutri-matic">Nutri-Matic</h1>
+# Nutri-Matic
 
-<p><strong>Author:</strong> Jared Cook<br />
-<strong>Version:</strong> 0.1.15</p>
+__Author:__ Jared W. Cook\
+__Version:__ 0.1.16\
 
-<h2 id="overview">Overview</h2>
+## Overview
 
-<p>Cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</p>
+Cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 
-<hr />
+Nutri-Matic is licensed under [GPL-3.0-or-later](https://github.com/cookscodeinc/nutri-matic/blob/master/LICENSE.md).
+The [historical license notice](https://github.com/cookscodeinc/nutri-matic/blob/master/NOTICE.md) preserves
+prior MIT license grants. Generated projects retain their selected licenses.
 
-<p><img src="https://github.com/jcook3701/nutri-matic/actions/workflows/black-format.yml/badge.svg" alt="black-format" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/dependency-check.yml/badge.svg" alt="dependency-check" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/ruff-lint.yml/badge.svg" alt="ruff-lint" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/security-audit.yml/badge.svg" alt="security-audit" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/spellcheck.yml/badge.svg" alt="spellcheck" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/tests.yml/badge.svg" alt="tests" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/typecheck.yml/badge.svg" alt="typecheck" />
-<img src="https://github.com/jcook3701/nutri-matic/actions/workflows/yaml-lint.yml/badge.svg" alt="yaml-lint" /></p>
+***
 
-<hr />
+![black-format](https://github.com/cookscodeinc/nutri-matic/actions/workflows/black-format.yml/badge.svg)
+![dependency-check](https://github.com/cookscodeinc/nutri-matic/actions/workflows/dependency-check.yml/badge.svg)
+![ruff-lint](https://github.com/cookscodeinc/nutri-matic/actions/workflows/ruff-lint.yml/badge.svg)
+![security-audit](https://github.com/cookscodeinc/nutri-matic/actions/workflows/security-audit.yml/badge.svg)
+![spellcheck](https://github.com/cookscodeinc/nutri-matic/actions/workflows/spellcheck.yml/badge.svg)
+![tests](https://github.com/cookscodeinc/nutri-matic/actions/workflows/tests.yml/badge.svg)
+![typecheck](https://github.com/cookscodeinc/nutri-matic/actions/workflows/typecheck.yml/badge.svg)
+![yaml-lint](https://github.com/cookscodeinc/nutri-matic/actions/workflows/yaml-lint.yml/badge.svg)
 
-<h2 id="-package-information">📦 Package Information:</h2>
+***
 
-<p><strong>GitHub:</strong> <a href="https://github.com/jcook3701/nutri-matic/">Source Code</a><br />
-<strong>GitDocs:</strong> <a href="https://jcook3701.github.io/nutri-matic/">Api Documentation</a></p>
+## 📦 Package Information:
 
-<h2 id="-package-installation">📦 Package Installation:</h2>
+__GitHub:__ [Source Code](https://github.com/cookscodeinc/nutri-matic/)\
+__GitDocs:__ [Api Documentation](https://cookscodeinc.github.io/nutri-matic/)\
 
-<p><strong>PyPi:</strong> (<a href="https://pypi.org/project/nutri-matic/">stable</a>)</p>
+## 📦 Package Installation:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>python <span class="nt">-m</span> pip <span class="nb">install </span>nutri-matic
-</code></pre></div></div>
+__PyPi:__ ([stable](https://pypi.org/project/nutri-matic/))\
 
-<p><strong>TestPyPi:</strong> (<a href="https://test.pypi.org/project/nutri-matic/">development</a>)</p>
+```shell
+$ python -m pip install nutri-matic
+```
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>python <span class="nt">-m</span> pip <span class="nb">install</span> <span class="nt">-i</span> https://test.pypi.org/simple/ nutri-matic
-</code></pre></div></div>
+__TestPyPi:__ ([development](https://test.pypi.org/project/nutri-matic/))\
 
-<h2 id="command-examples">Command Examples:</h2>
+```shell
+$ python -m pip install -i https://test.pypi.org/simple/ nutri-matic
+```
 
-<h3 id="-nutrimatic-add_docs-extract-run-list">🔧 nutrimatic (add_docs, extract, run, list)</h3>
+## Command Examples:
 
-<h4 id="add-docs">Add Docs:</h4>
+### 🔧 nutrimatic (add_docs, extract, run, list)
 
-<p><strong>Description:</strong> Add GitHub docs to an existing project using the github-docs-cookiecutter template.</p>
+#### Add Docs:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nutrimatic add-docs <span class="si">$(</span>target_dir<span class="si">)</span>
-</code></pre></div></div>
+__Description:__ Add GitHub docs to an existing project using the github-docs-cookiecutter template.
 
-<h4 id="extract">Extract:</h4>
+``` shell
+$ nutrimatic add-docs $(target_dir)
+```
 
-<p><strong>Description:</strong> Clone a repo, extract cookiecutter.json, remove Jinja placeholders, save locally.</p>
+#### Extract:
 
-<p>Run extract command to local cookiecutter repository:</p>
+__Description:__ Clone a repo, extract cookiecutter.json, remove Jinja placeholders, save locally.
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nutrimatic extract ./python3-cookiecutter
-</code></pre></div></div>
+Run extract command to local cookiecutter repository:
 
-<p><strong>OR:</strong> Run extract command to from github cookiecutter repository:</p>
+``` shell
+$ nutrimatic extract ./python3-cookiecutter
+```
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nutrimatic extract <span class="se">\</span>
-    <span class="nt">--repo</span> git@github.com:jcook3701/python3-cookiecutter.git <span class="se">\</span>
-    <span class="nt">--branch</span> develop <span class="se">\</span>
-    <span class="nt">--output</span> clean_cookiecutter.json
-</code></pre></div></div>
+__OR:__ Run extract command to from github cookiecutter repository:
 
-<p><strong>AFTER:</strong> Modify extracted json to meet you new projects requirements.</p>
+``` shell
+$ nutrimatic extract \
+    --repo git@github.com:cookscodeinc/python3-cookiecutter.git \
+    --branch develop \
+    --output clean_cookiecutter.json
+```
 
-<h4 id="run">Run:</h4>
+__AFTER:__ Modify extracted json to meet you new projects requirements.
 
-<p><strong>Description:</strong> Run a cookiecutter template using a pre-supplied JSON configuration file.</p>
+#### Run:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nutrimatic run <span class="si">$(</span>template<span class="si">)</span> <span class="si">$(</span>config<span class="si">)</span>
-</code></pre></div></div>
+__Description:__ Run a cookiecutter template using a pre-supplied JSON configuration file.\
 
-<h4 id="list">List:</h4>
+```shell
+$ nutrimatic run $(template) $(config)
+```
 
-<p><strong>Description:</strong> List available cookiecutter templates under a namespace.</p>
+#### List:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nutrimatic list
-</code></pre></div></div>
+__Description:__ List available cookiecutter templates under a namespace.\
 
-<hr />
+```shell
+$ nutrimatic list
+```
 
-<h3 id="️-config-nm-config">⚙️ Config (nm-config)</h3>
+***
 
-<p><strong>Description:</strong> nutrimatic configuration tools.<br />
-<strong>Note:</strong> These are tools that are used to manage package configuration file.<br />
-<strong>Sub-commands:</strong> (show)</p>
+### ⚙️ Config (nm-config)
 
-<h4 id="show">Show:</h4>
+__Description:__ nutrimatic configuration tools.\
+__Note:__ These are tools that are used to manage package configuration file.\
+__Sub-commands:__ (show)\
 
-<p><strong>Description:</strong></p>
+#### Show:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nm-config show
-</code></pre></div></div>
+__Description:__
 
-<hr />
+```shell
+$ nm-config show
+```
 
-<h3 id="-build-nm-build">🔨 Build (nm-build)</h3>
+***
 
-<p><strong>Description:</strong> Cookiecutter build automation utilities.<br />
-<strong>Note:</strong> These commands are intended to be used within project Makefiles as build tools. Examples will assume for use in Makefile.<br />
-<strong>Sub-commands:</strong> (readme, add-yaml-front-matter)</p>
+### 🔨 Build (nm-build)
 
-<h4 id="readme">Readme:</h4>
+__Description:__ Cookiecutter build automation utilities.\
+__Note:__ These commands are intended to be used within project Makefiles as build tools. Examples will assume for use in Makefile.\
+__Sub-commands:__ (readme, add-yaml-front-matter)
 
-<p><strong>Description:</strong> Generates project readme from projects github-docs jekyll project.  The intention is keep the readme within <code class="language-plaintext highlighter-rouge">./docs/jekyll</code> as the project’s single source of truth.<br />
-<strong>Note</strong>: Intended for use within project Makefile as shown below.</p>
+#### Readme:
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PROJECT_ROOT :<span class="o">=</span> <span class="si">$(</span>PWD<span class="si">)</span>
-DOCS_DIR :<span class="o">=</span> <span class="si">$(</span>PROJECT_ROOT<span class="si">)</span>/docs
-JEKYLL_DIR :<span class="o">=</span> <span class="si">$(</span>DOCS_DIR<span class="si">)</span>/jekyll
-JEKYLL_BUILD :<span class="o">=</span> bundle <span class="nb">exec </span>jekyll build <span class="nt">--quiet</span>
-README_GEN_DIR :<span class="o">=</span> <span class="si">$(</span>JEKYLL_DIR<span class="si">)</span>/tmp_readme
-README_FILE :<span class="o">=</span> <span class="si">$(</span>PROJECT_ROOT<span class="si">)</span>/README.md
+__Description:__ Generates project readme from projects github-docs jekyll project.  The intention is keep the readme within ```./docs/jekyll``` as the project's single source of truth.\
+__Note__: Intended for use within project Makefile as shown below.\
+
+```shell
+PROJECT_ROOT := $(PWD)
+DOCS_DIR := $(PROJECT_ROOT)/docs
+JEKYLL_DIR := $(DOCS_DIR)/jekyll
+JEKYLL_BUILD := bundle exec jekyll build --quiet
+README_GEN_DIR := $(JEKYLL_DIR)/tmp_readme
+README_FILE := $(PROJECT_ROOT)/README.md
 
 readme:
-  nm-build readme <span class="si">$(</span>JEKYLL_DIR<span class="si">)</span> <span class="si">$(</span>README_FILE<span class="si">)</span> <span class="se">\</span>
-    <span class="nt">--tmp-dir</span> <span class="si">$(</span>README_GEN_DIR<span class="si">)</span> <span class="nt">--jekyll-cmd</span> <span class="s1">'$(JEKYLL_BUILD)'</span>
-</code></pre></div></div>
+  nm-build readme $(JEKYLL_DIR) $(README_FILE) \
+    --tmp-dir $(README_GEN_DIR) --jekyll-cmd '$(JEKYLL_BUILD)'
+```
 
-<h4 id="add-yaml-front-matter">add-yaml-front-matter:</h4>
+#### add-yaml-front-matter:
 
-<p><strong>Description:</strong> This adds yaml-front-matter to the head of (md, yml, &amp; yaml) files to help beautify github docs.  Intended to be used with <a href="https://github.com/jcook3701/github-docs-cookiecutter">github-docs-cookiecutter</a></p>
+__Description:__ This adds yaml-front-matter to the head of (md, yml, & yaml) files to help beautify github docs.  Intended to be used with [github-docs-cookiecutter](https://github.com/cookscodeinc/github-docs-cookiecutter)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nm-build add-yaml-front-matter &lt; Directory <span class="o">&gt;</span> <span class="nt">--project</span> &lt; Project Name <span class="o">&gt;</span>  
-</code></pre></div></div>
+```shell
+$ nm-build add-yaml-front-matter < Directory > --project < Project Name >
+```
 
-<hr />
+***
 
-<h2 id="-template-nm-templates">🍪 Template (nm-templates)</h2>
+## 🍪 Template (nm-templates)
 
-<p><strong>Description:</strong> nm-templates tools.<br />
-<strong>Note:</strong> github-docs-cookiecutter will either be moved to <a href="https://github.com/jcook3701/cc-templates">cc-templates</a> or be added to cc-templates as a submodule.<br />
-<strong>Sub-commands:</strong> (generate)</p>
+__Description:__ nm-templates tools.\
+__Note:__ github-docs-cookiecutter will either be moved to [cc-templates](https://github.com/jcook3701/cc-templates) or be added to cc-templates as a submodule.\
+__Sub-commands:__ (generate)\
 
-<h4 id="generate">Generate:</h4>
+#### Generate:
 
-<p><strong>Description:</strong> This is for custom Cookiecutter template (<a href="https://github.com/jcook3701/cc-templates">cc-templates</a>) that utilizes ccmeta.toml files to organize projects.<br />
-<strong>Note:</strong> This feature is still in development.  <strong>(Use at your own risk!!!)</strong><br />
-<strong>Arguments:</strong></p>
+__Description:__ This is for custom Cookiecutter template ([cc-templates](https://github.com/jcook3701/cc-templates)) that utilizes ccmeta.toml files to organize projects.\
+__Note:__ This feature is still in development.  __(Use at your own risk!!!)__\
+__Arguments:__
 
-<ul>
-  <li>repo: Path to the template repository to generate README.md and Makefile</li>
-</ul>
+* repo: Path to the template repository to generate README.md and Makefile\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>nm-templates generate <span class="si">$(</span>repo<span class="si">)</span>
-</code></pre></div></div>
+```shell
+$ nm-templates generate $(repo)
+```
 
-<hr />
+***
 
-<h2 id="development-strategy">Development Strategy:</h2>
+## Development Strategy:
 
-<h3 id="️-build-environment-venv">🐍️ Build environment (.venv)</h3>
+### 🐍️ Build environment (.venv)
 
-<p><strong>Description:</strong> This creates python virtual environment and installs all necessary packages.</p>
+__Description:__ This creates python virtual environment and installs all necessary packages.\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make <span class="nb">install</span>
-</code></pre></div></div>
+``` shell
+$ make install
+```
 
-<h3 id="cicd-checklist---️----------">CI/CD Checklist: <code class="language-plaintext highlighter-rouge">🧬 + 🛡️ + 🎨 + 🔍 + 🎓 + 🧠 + 🧪</code></h3>
+### CI/CD Checklist: ```🧬 + 🛡️ + 🎨 + 🔍 + 🎓 + 🧠 + 🧪```
 
-<p><strong>Description:</strong>  Runs all checks that are used for CI/CD.  This should pass without error before attempting a pull-request.<br />
-<strong>Note:</strong> All Makefile commands are used in CI/CD to ensure that if they pass locally they should also pass once pushed to github.</p>
+__Description:__  Runs all checks that are used for CI/CD.  This should pass without error before attempting a pull-request.\
+__Note:__ All Makefile commands are used in CI/CD to ensure that if they pass locally they should also pass once pushed to github.\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make pre-commit
-</code></pre></div></div>
+```shell
+$ make pre-commit
+```
 
-<h3 id="--test-release-project-test-pypi">🧪 📢 Test Release Project (Test PyPi):</h3>
+### 🧪 📢 Test Release Project (Test PyPi):
 
-<p><strong>Description:</strong> This runs the entire build cycle and results in a new test release to <a href="https://test.pypi.org/project/nutri-matic/">test.pypi</a>.</p>
+__Description:__ This runs the entire build cycle and results in a new test release to [test.pypi](https://test.pypi.org/project/nutri-matic/).\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make test-release
-</code></pre></div></div>
+```shell
+$ make test-release
+```
 
-<h3 id="-release-project-github--pypi">📢 Release Project (Github &amp; PyPi):</h3>
+### 📢 Release Project (Github & PyPi):
 
-<p><strong>Description:</strong>   This runs the entire build cycle and results in a new release to Github and <a href="https://pypi.org/project/nutri-matic/">Pypi</a>.  Project is also versioned up after release has been published.</p>
+__Description:__   This runs the entire build cycle and results in a new release to Github and [Pypi](https://pypi.org/project/nutri-matic/).  Project is also versioned up after release has been published.\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make release
-</code></pre></div></div>
+```shell
+$ make release
+```
 
-<hr />
+***
 
-<h2 id="make-toolkit-individual-commands">Make Toolkit (Individual Commands):</h2>
+## Make Toolkit (Individual Commands):
 
-<h3 id="-dependency-management-deptry">🧬 Dependency Management (deptry)</h3>
+### 🧬 Dependency Management (deptry)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make dependency-check
-</code></pre></div></div>
+```shell
+$ make dependency-check
+```
 
-<h3 id="️-security-audit-pip-audit">🛡️ Security Audit (pip-audit)</h3>
+### 🛡️ Security Audit (pip-audit)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make security
-</code></pre></div></div>
+```shell
+$ make security
+```
 
-<h3 id="-formatting-black">🎨 Formatting (black)</h3>
+### 🎨 Formatting (black)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make format-check
-</code></pre></div></div>
+```shell
+$ make format-check
+```
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make format-fix
-</code></pre></div></div>
+```shell
+$ make format-fix
+```
 
-<h3 id="-linting-ruff-toml--yaml-lint">🔍 Linting (ruff, toml, &amp; yaml-lint)</h3>
+### 🔍 Linting (ruff, toml, & yaml-lint)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make lint-check
-</code></pre></div></div>
+``` shell
+$ make lint-check
+```
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make lint-fix
-</code></pre></div></div>
+``` shell
+$ make lint-fix
+```
 
-<h3 id="-spellchecking-codespell">🎓 Spellchecking (codespell)</h3>
+### 🎓 Spellchecking (codespell)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make spellcheck
-</code></pre></div></div>
+```shell
+$ make spellcheck
+```
 
-<h3 id="-typechecking-mypy">🧠 Typechecking (mypy)</h3>
+### 🧠 Typechecking (mypy)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make typecheck
-</code></pre></div></div>
+``` shell
+$ make typecheck
+```
 
-<h3 id="-testing-pytest">🧪 Testing (pytest)</h3>
+### 🧪 Testing (pytest)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make <span class="nb">test</span>
-</code></pre></div></div>
+``` shell
+$ make test
+```
 
-<h3 id="-building-build">📦 Building (build)</h3>
+### 📦 Building (build)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make build
-</code></pre></div></div>
+```shell
+$ make build
+```
 
-<h3 id="-publishing-twine--github">🚀 Publishing (Twine + Github)</h3>
+### 🚀 Publishing (Twine + Github)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make publish
-</code></pre></div></div>
+```shell
+$ make publish
+```
 
-<h3 id="-version-bumping-bumpy-my-version">🔖 Version Bumping (bumpy-my-version)</h3>
+### 🔖 Version Bumping (bumpy-my-version)
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make bump-version-patch
-</code></pre></div></div>
+```shell
+$ make bump-version-patch
+```
 
-<h3 id="-build-help">❓ Build Help</h3>
+### ❓ Build Help
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>make <span class="nb">help</span>
-</code></pre></div></div>
+``` shell
+$ make help
+```
 
-<hr />
+***
 
-<h2 id="commit-help">Commit Help:</h2>
+## Commit Help:
 
-<p><strong>Note:</strong> Commits are required to be conventional git commit message.  This helps with the auto-generation of the changelog files and is enforced by pre-commit.<br />
-<strong>example:</strong></p>
+__Note:__ Commits are required to be conventional git commit message.  This helps with the auto-generation of the changelog files and is enforced by pre-commit.\
+__example:__\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;<span class="nb">type</span><span class="o">&gt;[</span>optional scope]: &lt;description&gt;
+```shell
+<type>[optional scope]: <description>
 
-<span class="o">[</span>optional body]
+[optional body]
 
-<span class="o">[</span>optional footer<span class="o">(</span>s<span class="o">)]</span>
-</code></pre></div></div>
+[optional footer(s)]
+```
 
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">&lt;type&gt;</code>: A required noun that describes the nature of the change.</li>
-  <li><code class="language-plaintext highlighter-rouge">[optional scope]</code>: An optional phrase within parentheses that specifies the part of the codebase being affected (e.g., fix(parser):).</li>
-  <li><code class="language-plaintext highlighter-rouge">&lt;description&gt;</code>: A required short, imperative-mood summary of the changes.</li>
-  <li><code class="language-plaintext highlighter-rouge">[optional body]</code>: A longer description providing additional context and “what and why” details.</li>
-  <li><code class="language-plaintext highlighter-rouge">[optional footer(s)]</code>: Used for adding meta-information, such as issue references (Fixes #123) or indicating breaking changes.</li>
-</ul>
+* ```<type>```: A required noun that describes the nature of the change.\
+* ```[optional scope]```: An optional phrase within parentheses that specifies the part of the codebase being affected (e.g., fix(parser):).\
+* ```<description>```: A required short, imperative-mood summary of the changes.\
+* ```[optional body]```: A longer description providing additional context and "what and why" details.\
+* ```[optional footer(s)]```: Used for adding meta-information, such as issue references (Fixes #123) or indicating breaking changes.\
 
-<hr />
+***
 
-<h2 id="requirements">Requirements:</h2>
+## Requirements:\
 
-<p><strong>Python 3.11</strong></p>
+__Python 3.11__\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span><span class="nb">sudo </span>apt <span class="nb">install </span>python3.11
-</code></pre></div></div>
+```shell
+$ sudo apt install python3.11
+```
 
-<p><strong><a href="https://rust-lang.org/tools/install/">rustup</a></strong></p>
+__[rustup](https://rust-lang.org/tools/install/)__\
 
-<p><strong>Note:</strong> I found that it is easiest to use rustup to manage rustc and cargo but this is not required.<br />
-<strong>Example:</strong> Install rustup with the following:</p>
+__Note:__ I found that it is easiest to use rustup to manage rustc and cargo but this is not required.\
+__Example:__ Install rustup with the following:\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>curl <span class="nt">--proto</span> <span class="s1">'=https'</span> <span class="nt">--tlsv1</span>.2 <span class="nt">-sSf</span> https://sh.rustup.rs | sh
-</code></pre></div></div>
+```shell
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
 
-<p><strong><a href="https://git-cliff.org/">git-cliff</a></strong></p>
+__[git-cliff](https://git-cliff.org/)__\
 
-<p><strong>Note:</strong> git-cliff can generate changelog files from the Git history by utilizing conventional commits as well as regex-powered custom parsers.</p>
+__Note:__ git-cliff can generate changelog files from the Git history by utilizing conventional commits as well as regex-powered custom parsers.\
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cargo <span class="nb">install </span>git-cliff
-</code></pre></div></div>
+```shell
+$ cargo install git-cliff
+```
 
-<hr />
+***
 
-<h2 id="authors-notes">🍹Authors Notes:</h2>
+## 🍹Authors Notes:
 
-<p>Their fundamental design flaws are completely hidden by their superficial design flaws.</p>
+Their fundamental design flaws are completely hidden by their superficial design flaws.
 
-<h3 id="todos">TODO’s:</h3>
+### TODO's:
 
-<ol>
-  <li>cc-templates/ccindex.toml
-    <ul>
-      <li>create/update this file using the individual ccmeta.toml files in cc-templates</li>
-    </ul>
-  </li>
-  <li>Finish updating this.readme with command usage.</li>
-  <li>Readme <code class="language-plaintext highlighter-rouge">make readme</code> should end up being a ci/cd process to ensure it is always up to date.</li>
-  <li>Thinking about adding a ci/cd process for version bumping.  To create a git tag.</li>
-</ol>
+1. cc-templates/ccindex.toml
+   * create/update this file using the individual ccmeta.toml files in cc-templates
+2. Finish updating this.readme with command usage.
+3. Readme ```make readme``` should end up being a ci/cd process to ensure it is always up to date.
+4. Thinking about adding a ci/cd process for version bumping.  To create a git tag.
 
-<h3 id="future-design-decisions">Future Design Decisions:</h3>
+### Future Design Decisions:
 
-<ol>
-  <li>I need to decide whether to change all my current Cookiecutter projects to use the prefix <code class="language-plaintext highlighter-rouge">cc-</code> and use them as submodules within the <a href="https://github.com/jcook3701/cc-templates">cc-templates</a> repository.  Or to just move the code directly into the cc-templates repository and use it as a monolithic repo.</li>
-</ol>
+1. I need to decide whether to change all my current Cookiecutter projects to use the prefix ```cc-``` and use them as submodules within the [cc-templates](https://github.com/jcook3701/cc-templates) repository.  Or to just move the code directly into the cc-templates repository and use it as a monolithic repo.
 
 <!--
 

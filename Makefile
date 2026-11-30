@@ -48,18 +48,18 @@ endef
 # ⚙️ Build Settings
 # --------------------------------------------------
 PACKAGE_NAME := "nutri-matic"
-AUTHOR := "Jared Cook"
-VERSION := "0.1.15"
+AUTHOR := "Jared W. Cook"
+VERSION := "0.1.16"
 RELEASE := v$(VERSION)
 # --------------------------------------------------
 # 🐙 Github Build Settings
 # --------------------------------------------------
-GITHUB_USER := "jcook3701"
+GITHUB_USER := "cookscodeinc"
 GITHUB_REPO := $(GITHUB_USER)/$(PACKAGE_NAME)
 # --------------------------------------------------
 # 📁 Build Directories
 # --------------------------------------------------
-PROJECT_ROOT := $(PWD)
+PROJECT_ROOT := $(CURDIR)
 SRC_DIR := $(PROJECT_ROOT)/src
 TESTS_DIR := $(PROJECT_ROOT)/tests
 DOCS_DIR := $(PROJECT_ROOT)/docs
@@ -218,7 +218,7 @@ pre-commit-init:
 	$(AT)echo "📦 Installing pre-commit hooks and hook-types..."
 	$(AT)which $(GIT) >/dev/null || { $(AT)echo "Git is required"; exit 1; }
 	$(AT)$(PRECOMMIT) install --install-hooks
-	$(AT)$(PRECOMMIT) install --hook-type pre-commit --hook-type commit-msg --hook-type typos-commit-msg
+	$(AT)$(PRECOMMIT) install --hook-type pre-commit --hook-type commit-msg
 	$(AT)echo "✅ pre-commit dependencies installed!"
 # --------------------------------------------------
 # 🛡️ Security (pip-audit)
@@ -232,7 +232,7 @@ security:
 # --------------------------------------------------
 dependency-check:
 	$(AT)echo "🧬 Checking dependency issues..."
-	$(AT)$(DEPTRY) --pep621-dev-dependency-groups dev,docs \
+	$(AT)$(DEPTRY) --optional-dependencies-dev-groups dev,docs \
 		 $(SRC_DIR)
 	$(AT)echo "✅ Finished checking for dependency issues!"
 # --------------------------------------------------
@@ -309,22 +309,27 @@ test:
 sphinx:
 	$(ACTIVATE) && $(MAKE) -C $(SPHINX_DIR) all PUBLISHDIR=$(JEKYLL_SPHINX_DIR)
 
-jekyll:
-	$(MAKE) -C $(JEKYLL_DIR) build;
+jekyll: sphinx
+	$(MAKE) -C $(JEKYLL_DIR) build
 
 jekyll-serve:
 	$(MAKE) -C $(JEKYLL_DIR) run;
 
 readme:
 	$(AT)$(NUTRIMATIC) build readme $(JEKYLL_DIR) $(README_FILE) \
-		--tmp-dir $(README_GEN_DIR) --jekyll-cmd '$(JEKYLL_BUILD)'
+		--tmp-dir $(README_GEN_DIR) --jekyll-cmd 'printf "%s\n" "include: [README.md]" "markdown_ext: markdown" > .readme-config.yml && BUNDLE_GEMFILE="$(JEKYLL_DIR)/Gemfile" bundle exec jekyll build --quiet --config _config.yml,.readme-config.yml'
+	$(AT)sed -i 's|^  Edit .*/docs/jekyll/README[.]md instead[.]|  Edit docs/jekyll/README.md instead.|' "$(README_FILE)"
 
 # Note: Run as part of pre-commit.  No manual run needed.
 build-docs: sphinx jekyll readme
 	$(AT)$(GIT) add $(DOCS_DIR)
 	$(AT)$(GIT) add $(README_FILE)
 
-run-docs: jekyll-serve
+run-docs:
+	$(MAKE) -C $(JEKYLL_DIR) run
+
+stop-docs:
+	$(MAKE) -C $(JEKYLL_DIR) stop
 # --------------------------------------------------
 # 🔖 Version Bumping (bumpy-my-version)
 # --------------------------------------------------

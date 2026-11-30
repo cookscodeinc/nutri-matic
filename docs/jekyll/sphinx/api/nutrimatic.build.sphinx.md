@@ -23,7 +23,7 @@ and used in setup function.
 
 ### nutrimatic.build.sphinx.clean_module_docstring(app, what, name, obj, options, lines)
 
-Skip module docstrings. Remove the '© All rights reserved'
+Skip module docstrings. Remove copyright notices
 and author/license lines from module docstrings. Only modifies
 module-level docstrings.
 

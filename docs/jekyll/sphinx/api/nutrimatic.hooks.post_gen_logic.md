@@ -42,7 +42,7 @@ Generate one or more documentation templates inside docs/
 * **Return type:**
   `list`[`str`]
 
-### nutrimatic.hooks.post_gen_logic.rename_j2_templates(root=None, , ignore_filename='.j2-rename-ignore', remove_ignore_file=True)
+### nutrimatic.hooks.post_gen_logic.rename_j2_templates(root=None, , ignore_filename=DEFAULT_IGNORE_FILE, remove_ignore_file=True)
 
 Remove one `.j2` suffix from eligible generated file and directory names.
 
@@ -72,7 +72,7 @@ Remove one `.j2` suffix from eligible generated file and directory names.
 - If a filesystem error occurs after renaming begins, no automatic
   rollback is performed.
 
-### nutrimatic.hooks.post_gen_logic.replace_placeholders_in_dir(replacements, path=PosixPath('/home/jcook/Documents/git_repo/nutri-matic/docs/sphinx'))
+### nutrimatic.hooks.post_gen_logic.replace_placeholders_in_dir(replacements, path=Path.cwd())
 
 Walk through every file in the newly generated project directory
 and replace placeholders in all files.
