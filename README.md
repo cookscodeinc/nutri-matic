@@ -5,8 +5,9 @@
 -->
 # Nutri-Matic
 
-__Author:__ Jared W. Cook\
-__Version:__ 0.1.16\
+__Author:__ Jared W. Cook
+
+__Version:__ 0.1.16
 
 ## Overview
 
@@ -31,18 +32,19 @@ prior MIT license grants. Generated projects retain their selected licenses.
 
 ## 📦 Package Information:
 
-__GitHub:__ [Source Code](https://github.com/cookscodeinc/nutri-matic/)\
-__GitDocs:__ [Api Documentation](https://cookscodeinc.github.io/nutri-matic/)\
+__GitHub:__ [Source Code](https://github.com/cookscodeinc/nutri-matic/)
+
+__GitDocs:__ [Api Documentation](https://cookscodeinc.github.io/nutri-matic/)
 
 ## 📦 Package Installation:
 
-__PyPi:__ ([stable](https://pypi.org/project/nutri-matic/))\
+__PyPi:__ ([stable](https://pypi.org/project/nutri-matic/))
 
 ```shell
 $ python -m pip install nutri-matic
 ```
 
-__TestPyPi:__ ([development](https://test.pypi.org/project/nutri-matic/))\
+__TestPyPi:__ ([development](https://test.pypi.org/project/nutri-matic/))
 
 ```shell
 $ python -m pip install -i https://test.pypi.org/simple/ nutri-matic
@@ -83,7 +85,7 @@ __AFTER:__ Modify extracted json to meet you new projects requirements.
 
 #### Run:
 
-__Description:__ Run a cookiecutter template using a pre-supplied JSON configuration file.\
+__Description:__ Run a cookiecutter template using a pre-supplied JSON configuration file.
 
 ```shell
 $ nutrimatic run $(template) $(config)
@@ -91,7 +93,7 @@ $ nutrimatic run $(template) $(config)
 
 #### List:
 
-__Description:__ List available cookiecutter templates under a namespace.\
+__Description:__ List available cookiecutter templates under a namespace.
 
 ```shell
 $ nutrimatic list
@@ -101,9 +103,11 @@ $ nutrimatic list
 
 ### ⚙️ Config (nm-config)
 
-__Description:__ nutrimatic configuration tools.\
-__Note:__ These are tools that are used to manage package configuration file.\
-__Sub-commands:__ (show)\
+__Description:__ nutrimatic configuration tools.
+
+__Note:__ These are tools that are used to manage package configuration file.
+
+__Sub-commands:__ (show)
 
 #### Show:
 
@@ -117,14 +121,17 @@ $ nm-config show
 
 ### 🔨 Build (nm-build)
 
-__Description:__ Cookiecutter build automation utilities.\
-__Note:__ These commands are intended to be used within project Makefiles as build tools. Examples will assume for use in Makefile.\
+__Description:__ Cookiecutter build automation utilities.
+
+__Note:__ These commands are intended to be used within project Makefiles as build tools. Examples will assume for use in Makefile.
+
 __Sub-commands:__ (readme, add-yaml-front-matter)
 
 #### Readme:
 
-__Description:__ Generates project readme from projects github-docs jekyll project.  The intention is keep the readme within ```./docs/jekyll``` as the project's single source of truth.\
-__Note__: Intended for use within project Makefile as shown below.\
+__Description:__ Generates project readme from projects github-docs jekyll project.  The intention is keep the readme within ```./docs/jekyll``` as the project's single source of truth.
+
+__Note__: Intended for use within project Makefile as shown below.
 
 ```shell
 PROJECT_ROOT := $(PWD)
@@ -151,17 +158,21 @@ $ nm-build add-yaml-front-matter < Directory > --project < Project Name >
 
 ## 🍪 Template (nm-templates)
 
-__Description:__ nm-templates tools.\
-__Note:__ github-docs-cookiecutter will either be moved to [cc-templates](https://github.com/jcook3701/cc-templates) or be added to cc-templates as a submodule.\
-__Sub-commands:__ (generate)\
+__Description:__ nm-templates tools.
+
+__Note:__ github-docs-cookiecutter will either be moved to [cc-templates](https://github.com/jcook3701/cc-templates) or be added to cc-templates as a submodule.
+
+__Sub-commands:__ (generate)
 
 #### Generate:
 
-__Description:__ This is for custom Cookiecutter template ([cc-templates](https://github.com/jcook3701/cc-templates)) that utilizes ccmeta.toml files to organize projects.\
-__Note:__ This feature is still in development.  __(Use at your own risk!!!)__\
+__Description:__ This is for custom Cookiecutter template ([cc-templates](https://github.com/jcook3701/cc-templates)) that utilizes ccmeta.toml files to organize projects.
+
+__Note:__ This feature is still in development.  __(Use at your own risk!!!)__
+
 __Arguments:__
 
-* repo: Path to the template repository to generate README.md and Makefile\
+* repo: Path to the template repository to generate README.md and Makefile
 
 ```shell
 $ nm-templates generate $(repo)
@@ -173,7 +184,7 @@ $ nm-templates generate $(repo)
 
 ### 🐍️ Build environment (.venv)
 
-__Description:__ This creates python virtual environment and installs all necessary packages.\
+__Description:__ This creates python virtual environment and installs all necessary packages.
 
 ``` shell
 $ make install
@@ -181,8 +192,9 @@ $ make install
 
 ### CI/CD Checklist: ```🧬 + 🛡️ + 🎨 + 🔍 + 🎓 + 🧠 + 🧪```
 
-__Description:__  Runs all checks that are used for CI/CD.  This should pass without error before attempting a pull-request.\
-__Note:__ All Makefile commands are used in CI/CD to ensure that if they pass locally they should also pass once pushed to github.\
+__Description:__  Runs all checks that are used for CI/CD.  This should pass without error before attempting a pull-request.
+
+__Note:__ All Makefile commands are used in CI/CD to ensure that if they pass locally they should also pass once pushed to github.
 
 ```shell
 $ make pre-commit
@@ -190,7 +202,7 @@ $ make pre-commit
 
 ### 🧪 📢 Test Release Project (Test PyPi):
 
-__Description:__ This runs the entire build cycle and results in a new test release to [test.pypi](https://test.pypi.org/project/nutri-matic/).\
+__Description:__ This runs the entire build cycle and results in a new test release to [test.pypi](https://test.pypi.org/project/nutri-matic/).
 
 ```shell
 $ make test-release
@@ -198,7 +210,7 @@ $ make test-release
 
 ### 📢 Release Project (Github & PyPi):
 
-__Description:__   This runs the entire build cycle and results in a new release to Github and [Pypi](https://pypi.org/project/nutri-matic/).  Project is also versioned up after release has been published.\
+__Description:__   This runs the entire build cycle and results in a new release to Github and [Pypi](https://pypi.org/project/nutri-matic/).  Project is also versioned up after release has been published.
 
 ```shell
 $ make release
@@ -286,8 +298,9 @@ $ make help
 
 ## Commit Help:
 
-__Note:__ Commits are required to be conventional git commit message.  This helps with the auto-generation of the changelog files and is enforced by pre-commit.\
-__example:__\
+__Note:__ Commits are required to be conventional git commit message.  This helps with the auto-generation of the changelog files and is enforced by pre-commit.
+
+__example:__
 
 ```shell
 <type>[optional scope]: <description>
@@ -297,34 +310,35 @@ __example:__\
 [optional footer(s)]
 ```
 
-* ```<type>```: A required noun that describes the nature of the change.\
-* ```[optional scope]```: An optional phrase within parentheses that specifies the part of the codebase being affected (e.g., fix(parser):).\
-* ```<description>```: A required short, imperative-mood summary of the changes.\
-* ```[optional body]```: A longer description providing additional context and "what and why" details.\
-* ```[optional footer(s)]```: Used for adding meta-information, such as issue references (Fixes #123) or indicating breaking changes.\
+* ```<type>```: A required noun that describes the nature of the change.
+* ```[optional scope]```: An optional phrase within parentheses that specifies the part of the codebase being affected (e.g., fix(parser):).
+* ```<description>```: A required short, imperative-mood summary of the changes.
+* ```[optional body]```: A longer description providing additional context and "what and why" details.
+* ```[optional footer(s)]```: Used for adding meta-information, such as issue references (Fixes #123) or indicating breaking changes.
 
 ***
 
-## Requirements:\
+## Requirements:
 
-__Python 3.11__\
+__Python 3.11__
 
 ```shell
 $ sudo apt install python3.11
 ```
 
-__[rustup](https://rust-lang.org/tools/install/)__\
+__[rustup](https://rust-lang.org/tools/install/)__
 
-__Note:__ I found that it is easiest to use rustup to manage rustc and cargo but this is not required.\
-__Example:__ Install rustup with the following:\
+__Note:__ I found that it is easiest to use rustup to manage rustc and cargo but this is not required.
+
+__Example:__ Install rustup with the following:
 
 ```shell
 $ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-__[git-cliff](https://git-cliff.org/)__\
+__[git-cliff](https://git-cliff.org/)__
 
-__Note:__ git-cliff can generate changelog files from the Git history by utilizing conventional commits as well as regex-powered custom parsers.\
+__Note:__ git-cliff can generate changelog files from the Git history by utilizing conventional commits as well as regex-powered custom parsers.
 
 ```shell
 $ cargo install git-cliff
