@@ -14,6 +14,7 @@
 - Make API documentation reproducible
 - Support the main branch migration
 - Remove obsolete MIT license metadata
+- Standardize CLA workflow configuration
 
 ### 📚 Documentation
 
@@ -37,6 +38,9 @@ Align license and README Markdown formatting
 - Merge pull request #43 from cookscodeinc/feat-018
 
 fix: remove obsolete MIT license metadata
+- Merge pull request #45 from cookscodeinc/feat-019
+
+fix: standardize CLA workflow configuration
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
