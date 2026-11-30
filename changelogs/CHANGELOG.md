@@ -14,6 +14,10 @@
 - Make API documentation reproducible
 - Support the main branch migration
 
+### 📚 Documentation
+
+- Align license and README Markdown formatting
+
 ### ⚙️  Miscellaneous
 
 - *(version)* Update version to 0.1.16!
@@ -26,6 +30,9 @@ Support the main branch migration
 - Merge pull request #39 from cookscodeinc/feat-016
 
 Activate contributor license agreement
+- Merge pull request #41 from cookscodeinc/feat-017
+
+Align license and README Markdown formatting
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
