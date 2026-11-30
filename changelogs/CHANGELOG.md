@@ -7,6 +7,7 @@
 ### 🚀 Added
 
 - Reconcile Nutri-Matic with company standards
+- Activate contributor license agreement
 
 ### 🐛 Fixed
 
@@ -22,6 +23,9 @@ Reconcile Nutri-Matic with company standards
 - Merge pull request #37 from cookscodeinc/feat-015
 
 Support the main branch migration
+- Merge pull request #39 from cookscodeinc/feat-016
+
+Activate contributor license agreement
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
