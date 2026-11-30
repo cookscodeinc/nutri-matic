@@ -11,6 +11,7 @@
 ### 🐛 Fixed
 
 - Make API documentation reproducible
+- Support the main branch migration
 
 ### ⚙️  Miscellaneous
 
@@ -18,6 +19,9 @@
 - Merge pull request #35 from cookscodeinc/feat-014
 
 Reconcile Nutri-Matic with company standards
+- Merge pull request #37 from cookscodeinc/feat-015
+
+Support the main branch migration
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
