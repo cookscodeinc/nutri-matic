@@ -2,6 +2,11 @@
 # Changelog:
 # --------------------------------------------------
 
+## [unreleased]
+
+### ⚙️  Miscellaneous
+
+- *(version)* Update version to 0.1.16!
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
@@ -52,6 +57,10 @@ Feat 011 (#29)
 Feat 012 (#31)
 ## [0.1.12] - 2026-01-24
 
+### 🐛 Fixed
+
+- *(hooks)* Finally got cookiecutter sub-template recursion fixed!
+
 ### ⚙️  Miscellaneous
 
 - *(version)* Version bump to 0.1.10!
@@ -78,10 +87,6 @@ Develop
 - Merge pull request #28 from jcook3701/develop
 
 Feat 010 (#27)
-
-### 🐛 Fixed
-
-- *(hooks)* Finally got cookiecutter sub-template recursion fixed!
 ## [0.1.10] - 2025-12-27
 
 ### ⚙️  Miscellaneous
@@ -97,6 +102,10 @@ Feat 008 (#19)
 - *(changelog)* Update changelog.
 - *(version)* Bump version to 0.1.10!
 ## [0.1.9] - 2025-12-27
+
+### 🐛 Fixed
+
+- *(hooks)* Fixed docs hooks for cookiecutter projects.
 
 ### ⚙️  Miscellaneous
 
@@ -114,10 +123,6 @@ Feat 006
 - Merge pull request #18 from jcook3701/develop
 
 Feat 007 (#17)
-
-### 🐛 Fixed
-
-- *(hooks)* Fixed docs hooks for cookiecutter projects.
 ## [0.1.7] - 2025-12-23
 
 ### ⚙️  Miscellaneous
@@ -175,6 +180,18 @@ Feat 004 (#11)
 
 Feat 005 (#14)
 ## [0.1.3] - 2025-12-12
+
+### 🚀 Added
+
+- *(build)* Updates to yaml_front_matter so that it now works for both sphinx and autodoc applications.
+
+### 🐛 Fixed
+
+- *(ci/cd)* Fixed ci/cd so that it should now also run correct checks for feature branches.
+- *(spelling)* Corrected spelling errors.
+- *(linting)* Fixed error where nutrimatic/build was not being linted.
+- *(readme)* Linting.
+- *(readme)* Linting.
 
 ### ⚙️  Miscellaneous
 
@@ -390,15 +407,3 @@ Feat 002
 - Merge pull request #8 from jcook3701/develop
 
 Develop
-
-### 🐛 Fixed
-
-- *(ci/cd)* Fixed ci/cd so that it should now also run correct checks for feature branches.
-- *(spelling)* Corrected spelling errors.
-- *(linting)* Fixed error where nutrimatic/build was not being linted.
-- *(readme)* Linting.
-- *(readme)* Linting.
-
-### 🚀 Added
-
-- *(build)* Updates to yaml_front_matter so that it now works for both sphinx and autodoc applications.

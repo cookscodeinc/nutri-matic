@@ -5,31 +5,13 @@
     "words": [
         "addopts",
         "autovars",
-        "bumpversion",
-        "buymeacoffee",
         "cctemplate",
-        "codespell",
-        "cookiecutter",
-        "deptry",
-        "githubusercontent",
-        "jcook",
         "maxfail",
-        "mkdirp",
         "minversion",
         "mypy",
-        "nameisok",
-        "nutri-matic",
-        "nutrimatic",
         "pydantic",
-        "pyupgrade",
-        "streetsidesoftware",
         "testpaths",
-        "tsmerge",
-        "tomllint",
-        "typer",
-        "vsmarketplacebadge",
-        "visualstudio",
-        "upgrader"
+        "typer"
     ],
     "flagWords": [
         "hte"
@@ -52,5 +34,8 @@
         "rust",
         "softwareTerms",
         "typescript"
+    ],
+    "import": [
+        "https://raw.githubusercontent.com/cookscodeinc/cspell-dictionary/b91634073d24affcf615898121514b2fa9c0f1ba/cspell.json"
     ]
 }

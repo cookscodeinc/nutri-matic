@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Sphinx Configuration
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE.TXT file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 Description: Configuration file for the Sphinx documentation builder.
   For the full list of built-in configuration values, see the documentation:
   https://www.sphinx-doc.org/en/master/usage/configuration.html
@@ -31,8 +34,8 @@ sys.path.insert(0, os.path.abspath("../../src"))
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "nutri-matic"
-copyright = "2025, Jared Cook"  # noqa: A001
-author = "Jared Cook"
+copyright = "2025, Jared W. Cook"  # noqa: A001
+author = "Jared W. Cook"
 release = "0.1.16"
 
 # Main Sphinx Entry Point
@@ -40,8 +43,9 @@ root_doc = "api"
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-# Mock imports that aren't available in your environment
-autodoc_mock_imports: list[str] = []
+# API documentation does not execute image conversion. CairoSVG requires
+# native Cairo libraries, so mock only that dependency during autodoc.
+autodoc_mock_imports: list[str] = ["cairosvg"]
 
 # Extensions:  +
 extensions = [
@@ -63,7 +67,6 @@ smartquotes = False
 numpydoc_class_members_toctree = False
 autosummary_generate = True
 autodoc_member_order = "bysource"
-autosummary_generate = True
 autosummary_generate_dir = "_autosummary_generated"
 
 # Source file suffixes: support both .rst and .md
@@ -80,7 +83,7 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = "alabaster"
-html_static_path = ["_static"]
+html_static_path: list[str] = []
 
 # Optional: show class members by default in the sidebar
 autodoc_default_options = {

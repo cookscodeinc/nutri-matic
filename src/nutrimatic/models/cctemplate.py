@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """nutri-matic Package
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 """
 
 from pathlib import Path
@@ -34,7 +37,7 @@ class CCTemplate(BaseModel):
     language: str | None = None  # e.g. "python", "node", "ansible"
     license: str | None = "MIT"  # default license
     version: str | None = "0.1.0"  # template versioning
-    maintainer: str | None = None  # "Jared Cook", etc.
+    maintainer: str | None = None  # "Jared W. Cook", etc.
     project_type: str | None = None  # "library", "service", "cli"...
 
     # ─── cookiecutter input variables (template-specific) ───

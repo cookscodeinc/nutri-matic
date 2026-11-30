@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """nutri-matic Package
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 """
 
 from collections.abc import Mapping
@@ -41,14 +44,16 @@ def init_metadata() -> None:
 
         version = pkg_meta_dict.get("Version", "0.1.0")
         author = pkg_meta_dict.get("Author", "Unknown")
-        _license = pkg_meta_dict.get("License", "Unknown")
+        _license = pkg_meta_dict.get("License-Expression", "") or pkg_meta_dict.get(
+            "License", "Unknown"
+        )
 
     except PackageNotFoundError:
         version = "0.1.0"
-        author = "Jared Cook"
-        _license = "MIT"
+        author = "Jared W. Cook"
+        _license = "GPL-3.0-or-later"
 
-    _copyright = "2025 Jared Cook"
+    _copyright = "2025 Jared W. Cook"
 
     # Write values back into module-level variables
     globals()["__version__"] = version

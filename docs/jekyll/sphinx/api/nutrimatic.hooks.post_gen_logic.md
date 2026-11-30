@@ -72,7 +72,7 @@ Remove one `.j2` suffix from eligible generated file and directory names.
 - If a filesystem error occurs after renaming begins, no automatic
   rollback is performed.
 
-### nutrimatic.hooks.post_gen_logic.replace_placeholders_in_dir(replacements, path=PosixPath('/home/jcook/Documents/git_repo/nutri-matic/docs/sphinx'))
+### nutrimatic.hooks.post_gen_logic.replace_placeholders_in_dir(replacements, path=PosixPath('/home/jcook/Documents/git_repo/cookscodeinc/nutri-matic/docs/sphinx'))
 
 Walk through every file in the newly generated project directory
 and replace placeholders in all files.

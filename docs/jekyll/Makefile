@@ -35,7 +35,7 @@ endef
 # ⚙️ Jekyll Build Settings
 # --------------------------------------------------
 PACKAGE_NAME := "nutri-matic"
-AUTHOR := "Jared Cook"
+AUTHOR := "Jared W. Cook"
 VERSION := "0.1.16"
 # --------------------------------------------------
 # 📚 Documentation (Jekyll)
@@ -44,14 +44,17 @@ JEKYLL_BUILD := bundle exec jekyll build --quiet
 JEKYLL_CLEAN := bundle exec jekyll clean
 JEKYLL_SERVE := bundle exec jekyll serve
 # --------------------------------------------------
-.PHONY: all jekyll jekyll-serve build run clean help
+.PHONY: all ruby-install jekyll jekyll-serve build run stop clean help
 # --------------------------------------------------
 # Default:
 # --------------------------------------------------
-all: build
+all: ruby-install build
 # --------------------------------------------------
 # Documentation (Jekyll)
 # --------------------------------------------------
+ruby-install:
+	$(AT)bundle install
+
 jekyll:
 	$(AT)echo "🔨 Building Jekyll site 🌐..."
 	$(AT)$(JEKYLL_BUILD)
@@ -62,7 +65,15 @@ jekyll-serve:
 	$(AT)$(JEKYLL_SERVE)
 
 build: jekyll
-run: jekyll-serve
+LOCAL_UID ?= $(shell id -u)
+LOCAL_GID ?= $(shell id -g)
+
+run:
+	$(AT)test "$(LOCAL_UID)" -ne 0 || { echo "Run the preview as a non-root user."; exit 1; }
+	$(AT)LOCAL_UID="$(LOCAL_UID)" LOCAL_GID="$(LOCAL_GID)" docker compose up --build --exit-code-from website
+
+stop:
+	$(AT)docker compose down
 # --------------------------------------------------
 # Clean artifacts
 # --------------------------------------------------
@@ -80,7 +91,8 @@ help:
 	$(AT)echo ""
 	$(AT)echo "Usage:"
 	$(AT)echo "  make build                  Generate Jekyll documentation"
-	$(AT)echo "  make run                    Serve Jekyll site locally"
+	$(AT)echo "  make run                    Serve Jekyll site locally in Docker Compose"
+	$(AT)echo "  make stop                   Stop the local Docker Compose server"
 	$(AT)echo "  make clean                  Clean Jekyll build artifacts"
 	$(AT)echo "  make all                    Run build-docs"
 	$(AT)echo "Options:"
