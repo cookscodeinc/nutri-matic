@@ -18,7 +18,7 @@ Description: Command-line interface for Cookiecutter template utilities.
 | [`main`](#nutrimatic.cli.templates.main)(ctx[, verbose])   | Main CLI entrypoint for nutri-matic templates: Initialize configuration and logging for all subcommands.   |
 |------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
 
-### nutrimatic.cli.templates.main(ctx, verbose=<typer.models.OptionInfo object>)
+### nutrimatic.cli.templates.main(ctx, verbose=typer.Option(False, '--verbose', '-v', help='Enable verbose logging'))
 
 Main CLI entrypoint for nutri-matic templates:
 Initialize configuration and logging for all subcommands.

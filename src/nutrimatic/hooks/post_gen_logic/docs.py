@@ -52,7 +52,7 @@ def generate_docs_templates(context: dict[str, Any]) -> None:
         "github": {
             "enabled": context.get("add_github_docs", True),
             "name": "Github",
-            "repo": "jcook3701/github-docs-cookiecutter",
+            "repo": "cookscodeinc/github-docs-cookiecutter",
             "target": docs_dir / "jekyll",
             "extra_ctx": {
                 **base_ctx,
@@ -69,7 +69,7 @@ def generate_docs_templates(context: dict[str, Any]) -> None:
         "sphinx": {
             "enabled": context.get("add_sphinx_docs", True),
             "name": "Sphinx",
-            "repo": "jcook3701/sphinx-cookiecutter",
+            "repo": "cookscodeinc/sphinx-cookiecutter",
             "target": docs_dir / "sphinx",
             "extra_ctx": {
                 **base_ctx,

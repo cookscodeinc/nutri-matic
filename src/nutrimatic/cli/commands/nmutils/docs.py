@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """nutri-matic Package
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 Description:
 """
 
@@ -21,7 +24,7 @@ def add_docs(
     ctx: typer.Context,
     target_dir: str = typer.Argument(..., help="Path to existing project"),
     template_repo: str = typer.Option(
-        "git@github.com:jcook3701/github-docs-cookiecutter.git",
+        "git@github.com:cookscodeinc/github-docs-cookiecutter.git",
         help="GitHub docs template repo",
     ),
     branch: str = typer.Option("main", help="Branch of the template repo"),

@@ -18,7 +18,7 @@ Description: Command-line interface for Cookiecutter build automation utilities.
 | [`main`](#nutrimatic.cli.build.main)(ctx[, verbose])   | Main CLI entrypoint for nutri-matic build: Initialize configuration and logging for all subcommands.   |
 |--------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
 
-### nutrimatic.cli.build.main(ctx, verbose=<typer.models.OptionInfo object>)
+### nutrimatic.cli.build.main(ctx, verbose=typer.Option(False, '--verbose', '-v', help='Enable verbose logging'))
 
 Main CLI entrypoint for nutri-matic build:
 Initialize configuration and logging for all subcommands.

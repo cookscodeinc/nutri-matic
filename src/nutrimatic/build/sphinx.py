@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """nutri-matic Package
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 Description: These functions are intended to be imported directly into Sphinx conf.py
 and used in setup function.
 """
@@ -27,7 +30,7 @@ def clean_module_docstring(  # noqa: PLR0913, PLR0917
     lines: list[str],
 ) -> None:
     """
-    Skip module docstrings. Remove the '© All rights reserved'
+    Skip module docstrings. Remove copyright notices
     and author/license lines from module docstrings. Only modifies
     module-level docstrings.
     """
@@ -37,7 +40,8 @@ def clean_module_docstring(  # noqa: PLR0913, PLR0917
             line
             for line in lines
             if not re.match(
-                r"^\s*(© All rights reserved|See the LICENSE|Author:)", line
+                r"^\s*(© (?:All rights reserved|Jared W\. Cook)|See the LICENSE|Author:)",
+                line,
             )
         ]
         lines[:] = cleaned_lines  # update the docstring lines in place

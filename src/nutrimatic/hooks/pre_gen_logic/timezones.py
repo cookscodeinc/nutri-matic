@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """nutri-matic Package
 
-© All rights reserved. Jared Cook
+© Jared W. Cook
 
 See the LICENSE file for more details.
 
-Author: Jared Cook
+Author: Jared W. Cook
 """
 
 import json
@@ -29,12 +32,13 @@ if preferred_zone in all_timezones:
     # Insert it at the very beginning (index 0)
     all_timezones.insert(0, preferred_zone)
 
-# 3. Load existing config and update
-config_path = Path("cookiecutter.json")
-data = json.loads(config_path.read_text())
 
-# Update the 'timezone' key with the reordered list
-data["timezone"] = all_timezones
+def update_timezone_choices(config_path: Path = Path("cookiecutter.json")) -> None:
+    """Update the timezone choices in the supplied Cookiecutter configuration."""
+    data = json.loads(config_path.read_text())
+    data["timezone"] = all_timezones
+    config_path.write_text(json.dumps(data, indent=4))
 
-# Write back to the temporary cookiecutter.json
-config_path.write_text(json.dumps(data, indent=4))
+
+if __name__ == "__main__":
+    update_timezone_choices()

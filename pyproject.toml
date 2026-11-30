@@ -3,19 +3,19 @@
 # Project: nutri-matic 🍹
 # =========================================
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "nutri-matic"
-version = "0.1.15"
-description = "Cookiecutter utilities for jcook3701's cookiecutter templates."
+version = "0.1.16"
+description = "Cookiecutter utilities for streamlining template development."
 authors = [
-  { name = "Jared Cook", email = "jcook3701+github@gmail.com" }
+  { name = "Jared W. Cook", email = "jcook3701+github@gmail.com" }
 ]
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE.md"]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE.md", "NOTICE.md"]
 requires-python = ">=3.11"
 dependencies = [
   "CairoSVG>=2.8",
@@ -42,9 +42,9 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 [project.urls]
-Homepage = "https://github.com/jcook3701/nutri-matic"
-Repository = "https://github.com/jcook3701/nutri-matic"
-Documentation = "https://github.com/jcook3701/nutri-matic/docs/jekyll"
+Homepage = "https://github.com/cookscodeinc/nutri-matic"
+Repository = "https://github.com/cookscodeinc/nutri-matic"
+Documentation = "https://cookscodeinc.github.io/nutri-matic/"
 
 [project.optional-dependencies]
 dev = [
@@ -105,7 +105,7 @@ include = [
 # Version Bumping (bump-my-version):
 # ====================================
 [tool.bumpversion]
-current_version = "0.1.15"
+current_version = "0.1.16"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"
