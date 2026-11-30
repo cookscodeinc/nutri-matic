@@ -35,7 +35,7 @@ class CCTemplate(BaseModel):
 
     # consistent across all project types:
     language: str | None = None  # e.g. "python", "node", "ansible"
-    license: str | None = "MIT"  # default license
+    license: str | None = None  # explicit template license, if provided
     version: str | None = "0.1.0"  # template versioning
     maintainer: str | None = None  # "Jared W. Cook", etc.
     project_type: str | None = None  # "library", "service", "cli"...

@@ -15,7 +15,7 @@ def test_spdx_license_expression() -> None:
         return_value={
             "Version": "0.1.16",
             "License-Expression": "GPL-3.0-or-later",
-            "License": "MIT",
+            "License": "AGPL-3.0-or-later",
         },
     ):
         assert Metadata.from_package().license == "GPL-3.0-or-later"
@@ -24,9 +24,9 @@ def test_spdx_license_expression() -> None:
 def test_legacy_package_license() -> None:
     with patch(
         "nutrimatic.models.metadata.metadata",
-        return_value={"License": "MIT"},
+        return_value={"License": "AGPL-3.0-or-later"},
     ):
-        assert Metadata.from_package().license == "MIT"
+        assert Metadata.from_package().license == "AGPL-3.0-or-later"
 
 
 def test_missing_package_metadata() -> None:
