@@ -8,9 +8,16 @@
 
 - Reconcile Nutri-Matic with company standards
 
+### 🐛 Fixed
+
+- Make API documentation reproducible
+
 ### ⚙️  Miscellaneous
 
 - *(version)* Update version to 0.1.16!
+- Merge pull request #35 from cookscodeinc/feat-014
+
+Reconcile Nutri-Matic with company standards
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
