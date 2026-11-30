@@ -15,7 +15,7 @@ authors = [
 ]
 readme = "README.md"
 license = "GPL-3.0-or-later"
-license-files = ["LICENSE.md", "NOTICE.md"]
+license-files = ["LICENSE.md"]
 requires-python = ">=3.11"
 dependencies = [
   "CairoSVG>=2.8",

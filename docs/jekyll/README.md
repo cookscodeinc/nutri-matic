@@ -9,8 +9,7 @@ __Version:__ {{ site.version }}
 {{ site.description }}
 
 Nutri-Matic is licensed under [GPL-3.0-or-later]({{ site.repo_url }}/blob/main/LICENSE.md).
-The [historical license notice]({{ site.repo_url }}/blob/main/NOTICE.md) preserves
-prior MIT license grants. Generated projects retain their selected licenses.
+Generated projects retain their selected licenses.
 
 ***
 
