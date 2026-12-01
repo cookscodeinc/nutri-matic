@@ -15,6 +15,7 @@
 - Support the main branch migration
 - Remove obsolete MIT license metadata
 - Standardize CLA workflow configuration
+- Consolidate shared spelling configuration
 
 ### 📚 Documentation
 
@@ -41,6 +42,9 @@ fix: remove obsolete MIT license metadata
 - Merge pull request #45 from cookscodeinc/feat-019
 
 fix: standardize CLA workflow configuration
+- Merge pull request #47 from cookscodeinc/feat-020
+
+fix: consolidate shared spelling configuration
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
