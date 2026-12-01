@@ -199,21 +199,39 @@ __Note:__ All Makefile commands are used in CI/CD to ensure that if they pass lo
 $ make pre-commit
 ```
 
-### 🧪 📢 Test Release Project (Test PyPi):
+### Reviewed package preparation
 
-__Description:__ This runs the entire build cycle and results in a new test release to [test.pypi](https://test.pypi.org/project/nutri-matic/).
+The Release Preparation workflow builds and validates the wheel and source
+distribution on the exact main commit. It preserves the package set with
+`release.json` and SHA-256 checksums. It cannot upload to PyPI or create a
+GitHub Release.
 
-```shell
-$ make test-release
-```
-
-### 📢 Release Project (Github & PyPi):
-
-__Description:__   This runs the entire build cycle and results in a new release to Github and [Pypi](https://pypi.org/project/nutri-matic/).  Project is also versioned up after release has been published.
+For a local candidate from a clean checkout, install the development tools
+and choose a new directory outside the repository:
 
 ```shell
-$ make release
+RELEASE_OUTPUT="$(mktemp -d)/candidate" make package-python
 ```
+
+`make test-release` is now an offline publication-safety check and candidate
+build; it no longer uploads to TestPyPI. A package build may download its
+build dependencies.
+
+To review a version change on a numbered feature branch, supply a verified
+published commit and version. Export a patch for review rather than
+changing version metadata in place.
+
+```shell
+export RELEASE_BASELINE="<verified published commit>"
+export PUBLISHED_VERSION="<verified published version>"
+make release-plan
+RELEASE_OUTPUT="$(mktemp -d)/prepared" make release-prepare
+```
+
+Direct publishing, tagging, and version-bump recipes fail closed.
+GitHub Release and registry publication workflows require separate
+reconciliation and explicit approval. Current package version 0.1.16 is
+unchanged.
 
 ***
 
@@ -273,18 +291,6 @@ $ make test
 
 ```shell
 $ make build
-```
-
-### 🚀 Publishing (Twine + Github)
-
-```shell
-$ make publish
-```
-
-### 🔖 Version Bumping (bumpy-my-version)
-
-```shell
-$ make bump-version-patch
 ```
 
 ### ❓ Build Help

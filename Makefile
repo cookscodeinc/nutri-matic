@@ -132,13 +132,9 @@ JEKYLL_BUILD := bundle exec jekyll build --quiet
 JEKYLL_CLEAN := bundle exec jekyll clean
 JEKYLL_SERVE := bundle exec jekyll serve
 # --------------------------------------------------
-# 🔖 Version Bumping (bumpy-my-version)
+# 🔖 Reviewed version preparation
 # --------------------------------------------------
-BUMPVERSION := $(ACTIVATE) && bump-my-version bump --verbose
-# Patch types:
-MAJOR := major
-MINOR := minor
-PATCH := patch
+# Versions are prepared on a numbered feature branch.
 # --------------------------------------------------
 # 📜 Changelog generation (git-clif)
 # --------------------------------------------------
@@ -159,12 +155,9 @@ PRECOMMIT := $(ACTIVATE) && pre-commit
 # --------------------------------------------------
 BUILD := $(PYTHON) -m build
 # --------------------------------------------------
-# 🚀 Publishing (twine)
+# 📦 Package metadata validation (twine)
 # --------------------------------------------------
 TWINE := $(PYTHON) -m twine
-# Repos:
-PYPI := upload dist/*
-TESTPYPI := upload --repository testpypi --verbose dist/*
 # --------------------------------------------------
 # 🏃‍♂️ nutrimatic command
 # --------------------------------------------------
@@ -331,14 +324,6 @@ run-docs:
 stop-docs:
 	$(MAKE) -C $(JEKYLL_DIR) stop
 # --------------------------------------------------
-# 🔖 Version Bumping (bumpy-my-version)
-# --------------------------------------------------
-# TODO: Also create a git tag of current version.
-bump-version-patch:
-	$(AT)echo "🔖 Updating $(PACKAGE_NAME) version from $(VERSION)..."
-	$(AT)$(BUMPVERSION) $(PATCH)
-	$(AT)echo "✅ $(PACKAGE_NAME) version update complete!"
-# --------------------------------------------------
 # 📜 Changelog generation (git-cliff) # TODO: Convert this to ansible-changelog
 # --------------------------------------------------
 # Note: Run as part of pre-commit.  No manual run needed.
@@ -361,42 +346,34 @@ build:
 	$(AT)$(BUILD)
 	$(AT)echo "✅ $(PACKAGE_NAME) packaging complete!"
 # --------------------------------------------------
-# 🐙 Github Commands (git)
+# 📢 Reviewed release preparation (no publication)
 # --------------------------------------------------
-#NOTE: Not yet tested!!!
-git-release:
-	$(AT)echo "📦 $(PACKAGE_NAME) Release Tag - $(RELEASE)! 🎉"
-	$(AT)$(GIT) tag -a $(RELEASE) -m "Release $(RELEASE)"
-	$(AT)$(GIT) push origin $(RELEASE)
-	$(AT)$(GITHUB) release create $(RELEASE) --generate-notes
-	$(AT)echo "✅ Finished uploading Release - $(RELEASE)! 🎉"
-# --------------------------------------------------
-# 🚀 Publish program (twine) (Repos: Testpypi, & Pypi)
-# --------------------------------------------------
-publish-test:
-	$(AT)echo "🚀 Publishing $(PACKAGE_NAME) to testpypi..."
-	$(AT)$(TWINE) $(TESTPYPI)
-	$(AT)echo "✅ $(PACKAGE_NAME) upload complete!"
+.PHONY: release release-plan release-prepare package-python test-release pre-release
+.PHONY: publish publish-test git-release bump-version-patch
 
-publish:
-	$(AT)echo "🚀 Publishing $(PACKAGE_NAME) to pypi..."
-	$(AT)$(TWINE) $(PYPI)
-	$(AT)echo "✅ $(PACKAGE_NAME) upload complete!"
-# --------------------------------------------------
-# 📢 Release
-# --------------------------------------------------
+release-plan:
+	$(AT)python3 scripts/release_plan.py --baseline "$$RELEASE_BASELINE" \
+		--published-version "$$PUBLISHED_VERSION" --current-version $(VERSION)
+
+release-prepare:
+	$(AT)test -n "$$RELEASE_OUTPUT"
+	$(AT)$(PYTHON) scripts/release_prepare.py --baseline "$$RELEASE_BASELINE" \
+		--published-version "$$PUBLISHED_VERSION" --current-version $(VERSION) \
+		--output "$$RELEASE_OUTPUT"
+
+package-python:
+	$(AT)test -n "$$RELEASE_OUTPUT"
+	$(AT)$(PYTHON) scripts/build_candidate.py --current-version $(VERSION) \
+		--output "$$RELEASE_OUTPUT"
+
+release: release-plan
+pre-release test-release: package-python
+
+publish publish-test git-release bump-version-patch:
+	$(AT)echo "Use reviewed release preparation. Direct publication and version changes are disabled."
+	$(AT)exit 1
+
 pre-commit: test security dependency-check format-fix lint-check spellcheck typecheck
-pre-release: clean install pre-commit build-docs changelog build
-test-release: pre-release publish-test
-## TODO: Add test to make sure that we are not about to publish an already released version
-## TODO: Need to add a git add --all && git commit -m "automessage" between git-release
-##       and bump-version-patch otherwise always errors out.
-## example: git commit -m "chore(changelogs): changelog updates."
-## TODO: After version bump:
-##       git add --all
-##       git commit -m "chore(version): Version Bump."
-## TODO: jinja ci/cd broken still.
-release: pre-release publish git-release bump-version-patch
 # --------------------------------------------------
 # 🧹 Clean artifacts
 # --------------------------------------------------
@@ -442,6 +419,9 @@ help:
 	$(AT)echo "  make build-docs             Build Sphinx + Jekyll documentation"
 	$(AT)echo "  make run-docs               Preview Jekyll documentation"
 	$(AT)echo "  make readme                 Uses Jekyll $(JEKYLL_DIR)/README.md for readme generation"
+	$(AT)echo "  make release-plan           Review proposed release version"
+	$(AT)echo "  make release-prepare        Export reviewed version patch"
+	$(AT)echo "  make package-python         Build and verify an exact-commit package candidate"
 	$(AT)echo "  make clean                  Clean build artifacts"
 	$(AT)echo "  make all                    Run lint, typecheck, test, and docs"
 	$(AT)echo "Options:"
