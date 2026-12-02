@@ -24,7 +24,7 @@ logger = setup_logging(cfg)  # loads singleton logger
 def _write_front_matter(
     tmp_readme: Path,
     source_readme: Path,
-    jekyll_dir: Path,
+    output_file: Path,
 ) -> None:
     """Write the Jekyll front matter + auto-generated comment + original content."""
 
@@ -35,11 +35,20 @@ def _write_front_matter(
         f.write("---\n")
         f.write("<!--\n")
         f.write("  Auto-generated file. Do not edit directly.\n")
-        f.write(f"  Edit {source_readme} instead.\n")
+        # Never embed an absolute checkout path in distributable documentation.
+        try:
+            relative = source_readme.resolve().relative_to(output_file.parent.resolve())
+            label = relative.as_posix()
+        except ValueError:
+            label = ""
+        if label and not any(char in label for char in ("\n", "\r", "<", ">", "--")):
+            f.write(f"  Edit {label} instead.\n")
+        else:
+            f.write("  Edit the source README.md instead.\n")
         f.write("  Run ```make readme``` to regenerate this file\n")
         f.write("-->\n")
         # Append original README.md content
-        f.write((jekyll_dir / "README.md").read_text(encoding="utf-8"))
+        f.write(source_readme.read_text(encoding="utf-8"))
 
 
 def readme_generator(
@@ -67,7 +76,7 @@ def readme_generator(
     # Write tmp README.md (front matter + comment + content)
     tmp_readme = readme_gen_dir / "README.md"
     source_readme = jekyll_dir / "README.md"
-    _write_front_matter(tmp_readme, source_readme, jekyll_dir)
+    _write_front_matter(tmp_readme, source_readme, output_file)
 
     # Run Jekyll build
     subprocess.run(jekyll_build_cmd, shell=True, check=True, cwd=readme_gen_dir)
