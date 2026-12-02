@@ -8,6 +8,7 @@
 
 - Reconcile Nutri-Matic with company standards
 - Activate contributor license agreement
+- Adopt shared Python package preparation
 
 ### 🐛 Fixed
 
@@ -45,6 +46,9 @@ fix: standardize CLA workflow configuration
 - Merge pull request #47 from cookscodeinc/feat-020
 
 fix: consolidate shared spelling configuration
+- Merge pull request #49 from cookscodeinc/feat-021
+
+feat: adopt shared Python package preparation
 ## [0.1.15] - 2026-11-16
 
 ### ⚙️  Miscellaneous
