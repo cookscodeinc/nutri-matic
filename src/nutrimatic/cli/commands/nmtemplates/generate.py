@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""nutri-matic Package
+
+© Jared W. Cook
+
+See the LICENSE file for more details.
+
+Author: Jared W. Cook
+"""
+
+from pathlib import Path
+
+import typer
+
+from nutrimatic.templates.cc_templates import generate_makefile, generate_readme
+
+
+def generate(
+    repo: str = typer.Argument(
+        ...,
+        help="Path to the template repository to generate README.md and Makefile for",
+    )
+) -> None:
+    """
+    Generate README.md and Makefile for a nm-template project.
+    """
+    repo_dir = Path(repo).resolve()
+    generate_readme(repo_dir)
+    generate_makefile(repo_dir)
+    typer.echo(f"Generated README.md and Makefile for {repo_dir.name}")

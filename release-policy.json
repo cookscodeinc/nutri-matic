@@ -1,0 +1,28 @@
+{
+  "candidate_adapter": {
+    "kind": "python",
+    "package": "nutri_matic"
+  },
+  "required_pr_checks": [
+    "CLAAssistant",
+    "Dependency Check",
+    "Security Audit",
+    "Spellcheck",
+    "black-format-check",
+    "ruff-lint",
+    "tests",
+    "typecheck",
+    "yaml-lint"
+  ],
+  "required_push_workflows": [
+    ".github/workflows/black-format.yml",
+    ".github/workflows/dependency-check.yml",
+    ".github/workflows/ruff-lint.yml",
+    ".github/workflows/security-audit.yml",
+    ".github/workflows/spellcheck.yml",
+    ".github/workflows/tests.yml",
+    ".github/workflows/typecheck.yml",
+    ".github/workflows/yaml-lint.yml",
+    ".github/workflows/release-preparation.yml"
+  ]
+}
